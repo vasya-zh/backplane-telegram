@@ -1,0 +1,24 @@
+name: Bug report
+description: Report a reproducible bridge problem
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **Public report.** Never include tokens, pairing links, account IDs, raw logs, screenshots of private chats or project names. Report security issues privately using SECURITY.md.
+  - type: input
+    attributes:
+      label: OS, bridge version and Hub version
+      description: Run backplane-telegram --version for the bridge version.
+    validations:
+      required: true
+  - type: textarea
+    attributes:
+      label: Steps to reproduce
+      description: Use a disposable project and sample messages.
+    validations:
+      required: true
+  - type: textarea
+    attributes:
+      label: Expected and actual behavior
+    validations:
+      required: true
