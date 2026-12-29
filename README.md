@@ -1,5 +1,7 @@
 # Backplane Telegram
 
+[![Tests](https://github.com/vasya-zh/backplane-telegram/actions/workflows/test.yml/badge.svg?branch=main)](https://github.com/vasya-zh/backplane-telegram/actions/workflows/test.yml) · Python 3.11+ · [MIT License](LICENSE)
+
 **Your bot. Your machine. Your [Backplane](https://backplaneworks.com/) agents.**
 
 An independent, self-hosted **beta** bridge for text, images, agent settings and approvals. No public ports, developer relay or telemetry.
