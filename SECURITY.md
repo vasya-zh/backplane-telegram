@@ -18,7 +18,7 @@ The native credential vault stores the bot token under backplane-telegram and th
 
 Run `backplane-telegram revoke ID` to remove access. Requests, downloads and deliveries recheck the grant. Re-pairing issues a new grant. Already dispatched operations may still finish. Check active tasks in Backplane.
 
-Only fresh private text and image updates from the same authorized sender and chat ID are accepted. Forwards, bot messages, edits and unsupported updates are ignored. Each user has one active prompt and up to three queued texts per machine. Queued texts expire after five minutes. The limits of ten messages and forty button presses per minute per user span all machines. Shared limit of 120 updates per minute. Update offsets are in memory. Messages predating startup or older than 60 seconds are ignored. Replies use plain text, inline controls and image documents. Avoid concurrent edits in the selected thread. The Hub idle check is not atomic.
+Only fresh private text and image updates from the same authorized sender and chat ID are accepted. Forwards, bot messages, edits and unsupported updates are ignored. Each user has one active prompt and up to three queued texts per machine. Queued texts expire after five minutes. The limits of ten messages and forty button presses per minute per user span all machines. Shared limit of 120 updates per minute. Update offsets are in memory. Messages predating startup or older than 60 seconds are ignored. Replies use plain text, inline controls and image documents. A local `/photo` request lets Telegram resize and compress JPEG and PNG replies for that turn. Avoid concurrent edits in the selected thread. The Hub idle check is not atomic.
 
 Exact credential echoes are blocked in assistant output. Do not send secrets to agents. Generated content may reveal private project data or transformed secrets. Doctor prints private project and thread names. Do not share its raw output.
 
@@ -28,9 +28,9 @@ Smoke creates a chat with approvals and spends agent quota. Permissions determin
 
 ### Inline controls
 
-Only the intended authorized user in their private chat can use buttons on the original bot message. Random handles expire after five minutes, or two minutes for decisions. Buttons are consumed as a group before dispatch. Approval requires an exact match of the current thread, project, open request and options. No session-wide grants. Single-choice agent questions require a second confirmation. Both taps recheck the original question, exact options, thread and expiry. The bridge never invents a Dismiss answer. Complex proposals stay on the desktop. The Hub handles the final decision. The history check and answer are separate operations.
+Only the intended authorized user in their private chat can use buttons on the original bot message. Random handles expire after five minutes, or two minutes for decisions. Buttons are consumed as a group before dispatch. Approval requires an exact match of the current thread, project, open request and options. When the Hub offers session access, a second confirmation can authorize further operations for that session. The Hub determines scope and duration. Single-choice agent questions require a second confirmation. Both taps recheck the original question, exact options, thread and expiry. The bridge never invents a Dismiss answer. Complex proposals stay on the desktop. The Hub handles the final decision. The history check and answer are separate operations.
 
-Switching an agent requires confirmation. Only the approval-required permission mode can be applied remotely. A running task may outlive the bridge. Stop requests target a thread, not an individual turn.
+Switching an agent requires confirmation. Paired users can select Hub-supported permissions up to full access for a chat. More permissive modes can allow commands without a prompt. A local command sets the default for new local chats for all paired users. A running task may outlive the bridge. Stop requests target a thread, not an individual turn.
 
 ### Attachments
 

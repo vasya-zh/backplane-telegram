@@ -1,2 +1,4 @@
 include BACKPLANE_API.md CHANGELOG.md CONTRIBUTING.md SECURITY.md example.env
 include tests/live_hub.py
+include docs/*.md
+include docs/screenshots/*.png

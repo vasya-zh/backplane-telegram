@@ -21,7 +21,7 @@ References below use native/host/src on main. M = [data/mod.rs][m], E = [data/ex
 | Agents and models | models.list {} | models keyed by provider, rows value/label/ok/why | — | E 386, feature models. Empty catalog does not prove availability |
 | Choices | thread.picker {thread?} or {provider?, model?, effort?, runtime?} | picker.sections[] with action and choices[] (value, label, ok, on, why) | — | E 35–63, 423. Feature picker. Refresh per selection, omit disabled rows and absent effort |
 | Change | thread.pick {thread, action, value} | thread | thread | E 192, 433. Provider between turns only. Runtime controls permissions. Never auto-select |
-| Create | thread.create {project,title?,provider?,model?,effort?,permission:"ask"} | thread | thread | M 2197. Omit runtime override. sidebar.rs 30 project chats (feature chats) is project-free |
+| Create | thread.create {project,title?,provider?,model?,effort?,permission:"ask"} | thread | thread | M 2197. Use permission="ask" and an explicit runtime for a non-default mode. Never map Auto to permission="auto", which grants full access. Check thread.picker for the active runtime if thread.entries returns an empty value. sidebar.rs 30 project chats (feature chats) is project-free |
 | Updates | subscribe {topic:"thread", thread} or {topic:"lists"}, unsubscribe {sub} | sub on subscribe | d with sub, k and payload | [spec] lines 63–76. Reconnect by reading history and deduplicating entry IDs. No guaranteed replay |
 | Prompt | message.send {thread,text,clientId} | entry | entry, turn | M 1280–1394, 2244. Use unique ID per send, at most 64 safe characters. Deduplication in 0.17.2 is memory scoped. Busy sends may steer |
 | Assistant | thread subscription | entry.kind assistant, text, id | entry {thread,entry}, turn {thread,state} | M 2524 and [spec]. Skip live, agentOnly, tools. A block can precede completion |
@@ -47,7 +47,7 @@ JSON text requests use `{"id":1,"m":"projects.list","p":{}}`. Match numeric id o
 
 [v0.17.2 picker](https://github.com/BackplaneWorks/Backplane/blob/78bbeb5959e2e8b384a037d3cb0e093ab8427797/native/host/src/data/ext.rs#L82) uses supplied values as overrides. Validate each choice against its parent selection before creation. On existing threads use thread.pick and re-read thread.entries. Verified effort change on a new Quick Chat. Filter local lists with machine="@here".
 
-[Approval mapping](https://github.com/BackplaneWorks/Backplane/blob/78bbeb5959e2e8b384a037d3cb0e093ab8427797/native/host/src/data/mod.rs#L528-L594) supplies ask.kind, state, question, options and optional proposal. For approval requests only explicit accept/decline options are offered. Check the latest thread.entries for the full open ask before ask.answer. The RPC takes an ask ID and answer only. The client enforces project, thread, owner and button binding.
+[Approval mapping](https://github.com/BackplaneWorks/Backplane/blob/78bbeb5959e2e8b384a037d3cb0e093ab8427797/native/host/src/data/mod.rs#L528-L594) supplies ask.kind, state, question, options and optional proposal. For approval requests offer only explicit accept/decline/session options. Session requires a separate confirmation. Check the latest thread.entries for the full open ask before ask.answer. The RPC takes an ask ID and answer only. The client enforces project, thread, owner and button binding.
 
 
 ### Post-turn questions · 0.17.2
