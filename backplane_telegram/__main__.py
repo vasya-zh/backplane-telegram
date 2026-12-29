@@ -91,7 +91,10 @@ def main():
     debug_help = "Write daily redacted JSONL diagnostics locally"
     parser.add_argument("--debug-log", action="store_true", help=debug_help)
     commands = parser.add_subparsers(dest="command")
-    commands.add_parser("setup", help="Configure a personal bot and confirm the owner locally")
+    setup = commands.add_parser("setup", help="Configure a personal bot and confirm the owner locally")
+    profile = setup.add_mutually_exclusive_group()
+    profile.add_argument("--profile", action="store_true", help="Fill empty bot profile fields without pairing")
+    profile.add_argument("--restore-avatar", action="store_true", help="Replace the bot photo with the Backplane icon")
     commands.add_parser("pair", help="Add an authorized user in a local pairing session")
     commands.add_parser("users", help="List authorized numeric Telegram IDs")
     remove = commands.add_parser("revoke", help="Revoke an authorized Telegram ID immediately")

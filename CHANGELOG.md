@@ -1,5 +1,9 @@
 # Changes
 
+## 0.1.0b7
+
+Setup fills empty Telegram profile fields. Use `setup --profile` on an existing installation or `setup --restore-avatar` to replace a custom photo.
+
 ## 0.1.0b6 · Continue after stopping
 
 - Accept new prompts, queued work and settings after Backplane reports a stopped turn as failed. Pending input and archived threads remain blocked. Use /cancel to clear queued work before /stop.

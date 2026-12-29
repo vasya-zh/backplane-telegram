@@ -11,7 +11,7 @@ from contextlib import closing
 from getpass import GetPassWarning, getpass
 from pathlib import Path
 
-from telegram import Bot
+from telegram import Bot, InputProfilePhotoStatic
 from telegram.error import InvalidToken, Conflict, NetworkError, TelegramError
 
 from . import runtime
@@ -104,6 +104,52 @@ async def verify_hub(home):
         return home
 
 
+async def profile_defaults(bot, *, restore=False):
+    failed = []
+    try:
+        if restore or (await bot.get_user_profile_photos(bot.id, limit=1)).total_count == 0:
+            photo = Path(__file__).with_name("backplane.jpg").read_bytes()
+            await bot.set_my_profile_photo(InputProfilePhotoStatic(photo))
+            print("Backplane avatar installed.")
+    except (OSError, TelegramError):
+        failed.append("avatar")
+    if not restore:
+        try:
+            if (await bot.get_my_short_description()).short_description == "":
+                await bot.set_my_short_description("Independent, self-hosted Telegram bridge for Backplane.")
+                print("About added.")
+        except TelegramError:
+            failed.append("About")
+        try:
+            if (await bot.get_my_description()).description == "":
+                await bot.set_my_description(
+                    "Talk to your Backplane agents, send images and answer questions from Telegram. "
+                    "This independent bridge is for paired accounts only. Send /start to open the menu.")
+                print("Description added.")
+        except TelegramError:
+            failed.append("description")
+    if failed:
+        print("Could not verify or update the following profile fields:", ", ".join(failed))
+    return not failed
+
+
+async def edit_profile(store, restore):
+    config = store.config()
+    if not config:
+        raise AccessError("Run setup first.")
+    bot_id, _, storage = config
+    if storage != "vault" and not runtime.interactive():
+        raise AccessError("Token prompt requires an interactive terminal.")
+    token = load_token(bot_id) if storage == "vault" else read_token()
+    async with Bot(token) as bot:
+        if bot.id != bot_id:
+            raise AccessError("Bot identity mismatch.")
+        await identify(bot)
+        if not await profile_defaults(bot, restore=restore):
+            raise AccessError("Check the bot profile in Telegram before retrying.")
+        print("Profile ready.")
+
+
 async def configure(store, home):
     if store.config():
         print("Setup replaces the local allowlist with one freshly confirmed account.")
@@ -134,6 +180,7 @@ async def configure(store, home):
                 raise AccessError("Setup cancelled.") from None
             storage = "prompt"
         store.authorize(uid, (bot.id, str(home), storage))
+        await profile_defaults(bot)
         print("Setup complete.")
         return token
 
@@ -192,6 +239,8 @@ async def command(args, doctor=None):
     logging.disable(logging.CRITICAL)
     try:
         with closing(Store()) as store:
+            if args.command == "setup" and (args.profile or args.restore_avatar):
+                return await edit_profile(store, args.restore_avatar)
             if args.command == "doctor":
                 return await diagnose(store, args.home, doctor)
             if args.command == "status":

@@ -30,6 +30,15 @@ backplane-telegram start
 
 Next time, run `backplane-telegram` with no arguments. Use `setup` to repeat configuration explicitly. The token stays in Windows Credential Manager, macOS Keychain or Linux Secret Service. If unavailable, you may opt into a hidden prompt at each launch.
 
+### Bot profile
+
+After pairing, setup fills an empty avatar, About and description. Existing values are preserved. Normal restarts leave the profile alone.
+
+- Run `backplane-telegram setup --profile` to fill missing fields on an existing bot.
+- Run `backplane-telegram setup --restore-avatar` to replace the current photo with the Backplane icon.
+
+Both commands work while the bridge runs and keep all paired accounts. The [Backplane icon](https://github.com/BackplaneWorks/Backplane/blob/659ee73675ea6f25560d2afa010756818c24ccb2/assets/icon/backplane-512.png) is converted to JPEG for Telegram. Copyright (c) 2026 i2cjak, [MIT](LICENSE-Backplane). This bridge is independent of BackplaneWorks.
+
 ### From your phone
 
 | Telegram | Action |

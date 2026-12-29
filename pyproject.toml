@@ -4,11 +4,11 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "backplane-telegram"
-version = "0.1.0b6"
+version = "0.1.0b7"
 description = "Self-hosted Telegram bridge for a local Backplane Hub"
 readme = "README.md"
 license = "MIT"
-license-files = ["LICENSE"]
+license-files = ["LICENSE", "LICENSE-Backplane"]
 requires-python = ">=3.11"
 dependencies = ["websockets>=15,<17", "python-telegram-bot>=22.8,<23", "keyring>=25,<27"]
 
@@ -30,3 +30,6 @@ backplane-telegram = "backplane_telegram.__main__:main"
 
 [tool.setuptools]
 packages = ["backplane_telegram"]
+
+[tool.setuptools.package-data]
+backplane_telegram = ["backplane.jpg"]
